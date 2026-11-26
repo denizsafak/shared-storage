@@ -95,11 +95,14 @@ internal class DocumentsContractApi(private val plugin: SharedStoragePlugin) :
               }
 
               // the secret are these two lines....
-              packageInfo.applicationInfo.sourceDir = it.path
-              packageInfo.applicationInfo.publicSourceDir = it.path
+              // applicationInfo is nullable since API 33 / newer Kotlin SDK stubs.
+              val appInfo = packageInfo.applicationInfo
+                ?: return@createTempUriFile result.success(null)
+              appInfo.sourceDir = it.path
+              appInfo.publicSourceDir = it.path
 
               val apkIcon: Drawable =
-                packageInfo.applicationInfo.loadIcon(packageManager)
+                appInfo.loadIcon(packageManager)
 
               val bitmap: Bitmap = drawableToBitmap(apkIcon)
 
